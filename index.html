@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te amo</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Faculty+Glyphic&display=swap');
+        body {
+            font-family: "Faculty Glyphic", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            margin: 0;
+            padding: 0;
+            color: #0033FF;
+            background-color: black;
+        }
+        header {
+            background-color: #4b0082;
+            color: white;
+            text-align: center;
+            padding: 1em;
+        }
+        main {
+            padding: 2em;
+            text-align: center;
+        }
+        h1 {
+            color: #8a2be2;
+        }
+        .love-message {
+            font-size: 1.2em;
+            margin-top: 2em;
+            color: #4169e1;
+        }
+        #btn-inicio, #btn-poema, #btn-corazon, #btn-cansiones, #btn-felicitaciones, #btn-secreto, #btn-terminar, #ultimo-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #8a2be2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #btn-verificar {
+            background-color: #8a2be2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #segundaSection {
+            border: 10px;
+        }
+        #heart {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        #heart path {
+            fill: white;
+        }
+        #explosion-message {
+            font-size: 1.5em;
+            color: #8a2be2;
+            display: none;
+            margin-top: 20px;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #8a2be2;
+            border-radius: 50%;
+            animation: fall 1s ease-out forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(500px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Fondo animado de estrellas */
+        .stars, .stars2, .stars3 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -1;
+        }
+        .stars {
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            animation: animStar 50s linear infinite;
+        }
+        .stars2 {
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.5;
+            animation: animStar 100s linear infinite;
+        }
+        .stars3 {
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            animation: animStar 150s linear infinite;
+        }
+        @keyframes animStar {
+            from {transform: translateY(0);}
+            to {transform: translateY(-1000px);}
+        }
+    </style>
+</head>
+<body>
+    <!-- Capas de estrellas en el fondo -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <header>
+        <h1>Te amo</h1>
+    </header>
+    <section id="primeraSection" style="text-align: center;">
+        <p>Bienvenida a nuestra página de amor</p>
+            El amor es como el cielo: infinito y lleno de misterios,<br>
+            a veces azul como el océano, a veces morado como el atardecer.
+        <button id="btn-inicio">Comenzar aventurita</button>
+    </section>
+    <section id="segundaSection" style="display: none;">
+        <h1>Aquí vas a encontrar un poemita para mi niña 🤍</h1>
+        <p>Te diría te amo, pero lo he dicho muchas veces, mejor un poema:</p>
+        <p>Sabes algo, te amo y te amaría en esta y otra vida, amo ese momento en que te conocí, amo ese momento en que vi tus ojos, amo ese momento en el que sentí tu primer abrazo, esos abrazos que sin darme cuenta se convirtieron en los abrazos que deseo cada día, amo el momento en que decidí hablarte, amo ser tu novio, te amo a ti sobre todas las cosas. Te amo mi niña.</p>
+        <button id="btn-poema">Siguiente</button>
+    </section>
+    <section id="terceraSection" style="display: none; text-align: center;">
+        <h1>Un pequeño regalito</h1>
+        <p>Dale click</p>
+        <svg id="heart" viewBox="0 0 24 24" onclick="explodeHeart()">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <div id="explosion-message">Te amo, mi princesa 🤍</div>
+        <button id="btn-corazon">Siguiente</button>
+    </section>
+    <section id="cuartaSection" style="display: none;">
+        <h1>Canciones que me recuerdan a ti🤍</h1>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6gP0cvDaIOwiCdaOd1bmcW?utm_source=generator" width="100%" height="200" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/5QSYWruQQ7kBCHScI4xJ9g?utm_source=generator" width="100%" height="200" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1mlGScrDQqHqmhdIqE8MmA?utm_source=generator" width="100%" height="200" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6UR5tB1wVm7qvH4xfsHr8m?utm_source=generator" width="100%" height="200" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0tgVpDi06FyKpA1z0VMD4v?utm_source=generator" width="100%" height="200" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <button id="btn-cansiones">Siguiente</button>
+    </section>
+    <section id="quintaSection" style="display: none;">
+        <h1>Felices 5 meses, mi amor</h1>
+        <h5>Para comenzar...</h5>
+        <p>Gracias... Gracias por estos 5 meses maravillosos en los que me has regalado tu paciencia, tu cariño y tu compañía. Gracias porque a tu lado he encontrado la fuerza para superar mis inseguridades, para crecer y ser una mejor versión de mí mismo. Gracias por cada momento compartido, por cada sonrisa que nos ilumina el día, por cada abrazo que me hace sentir en casa. Eres mi inspiración, mi apoyo, mi paz, y no hay palabras suficientes para expresar lo afortunado que soy de tenerte en mi vida. Gracias, mi amor, por todo.</p>
+        <h1>Y ahora...</h1>
+        <p>Felices 5 meses, mi niña hermosa,</p>
+        <p>Estos 5 meses juntos han sido un regalo inesperado, una historia que jamás imaginamos vivir. Sin buscarlo, nuestras almas se encontraron, y desde ese instante, estamos juntos, compartiendo un camino que solo nosotros podemos entender. No sé qué nos depara el futuro, pero contigo, cada segundo es mágico, y no hay lugar en el que prefiera estar que aquí, a tu lado.</p>
+        <button id="btn-felicitaciones">Siguiente</button>
+    </section>
+    <section id="SestaSection" style="display: none;">
+        <h1>Acceso Especial</h1>
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password">
+        <button id="btn-verificar">Verificar</button>
+        <p id="error-message" style="color: red; display: none;">Contraseña incorrecta. Intenta de nuevo.</p>
+        <div id="welcome-message" style="color: rgb(0, 183, 255); display: none;">
+            <p><strong>¡Bienvenida, amor! Has desbloqueado el mensaje especial.</strong></p>
+                <p><strong>Amor, hoy celebramos cinco meses juntos, y no puedo evitar pensar en lo afortunado que soy de tenerte en mi vida. Eres la luz de mis días y la luna de mis noches, esa presencia que ilumina cada instante, que me da paz y felicidad.</strong></p>
+                <p><strong>Eres mi compañera, mi mejor amiga, mi confidente, y, sin duda, mi todo. Gracias por compartir tu amor, tu risa y tus sueños conmigo. No hay nada que desee más que seguir construyendo recuerdos a tu lado y hacerte feliz cada día.</strong></p>
+                <p><strong>Te amo profundamente, hoy y siempre.</strong></p>
+                <button id="btn-secreto">Siguiente</button>
+            </div>
+    </section>
+    <section id="SextaSection" style="display: none;">
+        <h1>Para terminar</h1>
+        <p>Te amo, mi amiga, mi confidente, mi compañera, mi mejor amiga, mi todo, y mi paz. Gracias por compartir tu amor, tu risa y tus sueños conmigo. No hay nada que desee más que seguir construyendo recuerdos a tu lado y hacerte feliz cada día. Gracias, mi amor.</p>
+        <p>Te amo mucho hoy y siempre te amare. Recuerda que eres muy importante para mi. </p>
+        <h2>Y quiero que sepas que.....</h2>
+        <p>Felices 5 meses, he disfrutado mucho estos meses a tu lado, gracias por permitirme disfrutarlos a tu lado. Te amo 🤍</p>
+        <button id="btn-terminar">Siguiente</button>
+    </section>
+    <section id="UltimaSection" style="text-align: center;">
+        <h1>Te amo desde lo profundo de mi corazón</h1>
+        <button id="ultimo-btn">Terminar aventurita</button>
+    </section>
+    <script>
+        function iniciarPagina() {
+            let primeraSeccion = document.getElementById('primeraSection');
+            let segundaSeccion = document.getElementById('segundaSection');
+            let terceraSeccion = document.getElementById('terceraSection');
+            let cuartaSeccion = document.getElementById('cuartaSection');
+            let quintaSeccion = document.getElementById('quintaSection');
+            let sestaSeccion = document.getElementById('SestaSection');
+            let SextaSeccion = document.getElementById('SextaSection');
+            let ultimaSeccion = document.getElementById('UltimaSection')
+            let botonInicio = document.getElementById('btn-inicio');
+            let botonPoema = document.getElementById('btn-poema');
+            let botoncorazon = document.getElementById('btn-corazon');
+            let botoncansiones = document.getElementById('btn-cansiones');
+            let botonfelicitaciones = document.getElementById('btn-felicitaciones');
+            let botonsecreto = document.getElementById('btn-secreto');
+            let botonTerminar = document.getElementById('btn-terminar');
+            let ultimoboton = document.getElementById('ultimo-btn')
+
+            segundaSeccion.style.display = 'none';
+            terceraSeccion.style.display = 'none';
+            cuartaSeccion.style.display = 'none';
+            quintaSeccion.style.display = 'none';
+            sestaSeccion.style.display = 'none';
+            SextaSeccion.style.display = 'none';
+            ultimaSeccion.style.display = 'none'
+
+            botonInicio.addEventListener('click', function() {
+                primeraSeccion.style.display = 'none';
+                segundaSeccion.style.display = 'block';
+            });
+            botonPoema.addEventListener('click', function () {
+                segundaSeccion.style.display = 'none';
+                terceraSeccion.style.display = 'block';
+            });
+            botoncorazon.addEventListener('click', function () {
+                terceraSeccion.style.display = 'none'
+                cuartaSeccion.style.display = 'block'
+            })
+            botoncansiones.addEventListener('click', function () {
+                cuartaSeccion.style.display = 'none'
+                quintaSeccion.style.display = 'block'
+            })
+            botonfelicitaciones.addEventListener('click', function () {
+                quintaSeccion.style.display = 'none'
+                sestaSeccion.style.display = 'block'
+            })
+            botonsecreto.addEventListener('click', function () {
+                sestaSeccion.style.display = 'none'
+                SextaSeccion.style.display = 'block'
+            })
+            botonTerminar.addEventListener('click', function () {
+                SextaSeccion.style.display = 'none'
+                ultimaSeccion.style.display = 'block'
+            })
+            ultimoboton.addEventListener('click', function () {
+                location.reload()
+            })
+        }
+
+        function explodeHeart() {
+            let heart = document.getElementById('heart');
+            let message = document.getElementById('explosion-message');
+            heart.style.transform = "scale(2)";
+            heart.style.opacity = "0";
+            message.style.display = "block";
+            for (let i = 0; i < 30; i++) {
+                createConfetti();
+            }
+            setTimeout(() => {
+                heart.style.display = "none";
+            }, 500);
+        }
+
+        function createConfetti() {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            document.body.appendChild(confetti);
+            let x = Math.random() * window.innerWidth;
+            let y = Math.random() * 200;
+            confetti.style.left = `${x}px`;
+            confetti.style.top = `${y}px`;
+            let colors = ["#FF1493", "#FF69B4", "#8a2be2", "#4169e1", "#FFD700"];
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.addEventListener("animationend", () => confetti.remove());
+        }
+
+        function verificarPassword() {
+            const password = document.getElementById('password').value;
+            const mensajeError = document.getElementById('error-message');
+            const mensajeBienvenida = document.getElementById('welcome-message');
+            const contraseñaCorrecta = "0906";
+            if (password === contraseñaCorrecta) {
+                mensajeError.style.display = "none";
+                mensajeBienvenida.style.display = "block";
+            } else {
+                mensajeBienvenida.style.display = "none";
+                mensajeError.style.display = "block";
+            }
+        }
+
+        document.getElementById('btn-verificar').addEventListener('click', verificarPassword);
+        window.onload = iniciarPagina;
+    </script>
+</body>
+</html>
